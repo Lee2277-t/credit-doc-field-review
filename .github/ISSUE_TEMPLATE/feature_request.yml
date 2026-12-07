@@ -1,0 +1,17 @@
+name: 功能建议
+description: 想要什么新能力？先讲场景
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的具体问题
+      description: 什么场景下不方便？现在怎么绕过的？
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你的建议
+      description: 期望的输入 / 输出 / 交互

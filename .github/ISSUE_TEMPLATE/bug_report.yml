@@ -1,0 +1,32 @@
+name: Bug 报告
+description: 出问题了？请给可复现的信息
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 预期结果 vs 实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 …
+        2. 选择 / 输入 …
+        3. 看到 …
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: Windows 11 / Chrome 131 / 工具或插件版本
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 截图、日志或样本（请先脱敏，不要上传客户数据）
