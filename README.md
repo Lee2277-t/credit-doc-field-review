@@ -20,7 +20,7 @@ py -3.11 -m venv .venv
 
 ## 公开状态与许可
 
-本项目按 [AGPL-3.0-only](LICENSE) 发布，使用 [第三方组件](THIRD_PARTY_NOTICES.md)。依赖安装需要联网，导入、识别、复核和导出在本机运行。
+本项目按 [MIT](LICENSE) 发布，使用 [第三方组件](THIRD_PARTY_NOTICES.md)。依赖安装需要联网，导入、识别、复核和导出在本机运行。
 
 - 本机单用户预览版。复核台默认仅监听回环地址，面向本机操作。请勿对局域网或公网开放。
 - 公开版默认使用未校准的启发式评分，分数用于排序。评估使用虚构的合成样本，进入真实信贷业务前仍需批量验证脱敏材料。
@@ -1048,7 +1048,7 @@ work/                   解析缓存、校准产物、评估与验收报告、�
 out/dev|holdout|user/   批量输出（含 final/ 与 review/）
 out/hard/               难例集输出（诊断用）
 tests/                  核心契约单元测试
-LICENSE                 AGPL-3.0 全文（本项目许可证）
+LICENSE                 MIT 全文（本项目许可证）
 THIRD_PARTY_NOTICES.md  直接依赖的版本与许可证
 .gitignore              公开树排除的目录（inbox/ out/ work/ samples/ labels/）
 work/anchor_sync.py     锚点自检（唯一随仓库分发的 work/ 脚本）
