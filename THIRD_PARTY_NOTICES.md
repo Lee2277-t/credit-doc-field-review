@@ -1,23 +1,21 @@
 # 第三方组件与许可（Third-Party Notices）
 
-本项目以 **GNU Affero General Public License v3.0 only（AGPL-3.0-only）** 发布，全文见 [LICENSE](LICENSE)。
-之所以选 AGPL-3.0，是因为核心 PDF 解析直接依赖 PyMuPDF，它只有 AGPL-3.0 与 Artifex 商业授权两条路。
+本仓库自写代码以 **MIT** 发布，全文见 [LICENSE](LICENSE)。
+核心 PDF 解析依赖 PyMuPDF（AGPL-3.0 或 Artifex 商业授权，双许可），因此把本工具与 PyMuPDF 一起分发（含便携包、对外提供服务）时，整体仍须遵守 AGPL-3.0；只分发本仓库自写代码、由使用者自行安装 PyMuPDF 时，自写代码部分适用 MIT。
 
 ```
 提取文字工具（离线信贷资料结构化引擎）
 Copyright (C) 2026 提取文字工具 contributors
 
-本程序是自由软件：你可以依据自由软件基金会发布的 GNU Affero 通用公共许可证
-第 3 版的条款重新分发和/或修改它。
-本程序按「无任何担保」分发，甚至不包含适销性或特定用途适用性的默示担保。
-详见 LICENSE 文件。
+本仓库自写代码为 MIT 许可（见 LICENSE）。PyMuPDF 及其衍生部分按 AGPL-3.0 分发，
+其许可与源码获取方式见下文「直接依赖」与「关于 PyMuPDF 的特别提示」。
 ```
 
 ## 直接依赖（版本为本仓库测试所用版本）
 
 | 组件 | 版本 | 许可证 | 说明 |
 |---|---|---|---|
-| PyMuPDF | 2.0 | AGPL-3.0 或 Artifex 商业授权（双许可） | PDF 渲染、文本/坐标提取。**决定了本项目的许可证**。不适用 AGPL 的场景需向 Artifex 购买商业授权后替换。 |
+| PyMuPDF | 2.0 | AGPL-3.0 或 Artifex 商业授权（双许可） | PDF 渲染、文本/坐标提取。决定了打包分发时整体的许可证。不适用 AGPL 的场景需向 Artifex 购买商业授权后替换。 |
 | pdfplumber | 0.11.10 | MIT | 表格线框与单元格结构（第二条表格通路）。 |
 | rapidocr-onnxruntime | 1.4.4 | Apache-2.0 | 扫描件 OCR。包内自带 PP-OCR 系列 ONNX 模型，随包以 Apache-2.0 分发。 |
 | onnxruntime | 1.31.0 | MIT | OCR 推理运行时。 |
@@ -32,8 +30,8 @@ Copyright (C) 2026 提取文字工具 contributors
 
 ## 关于 PyMuPDF 的特别提示
 
-- 本仓库整体按 AGPL-3.0 发布，因此**通过网络提供本工具的服务时，也必须按 AGPL-3.0 提供完整源码**（AGPL 第 13 条）。
-- 若你需要闭源分发、或所在组织禁止 AGPL，请向 Artifex 购买商业授权（<https://artifex.com/licensing/>），本项目的其余代码不受影响。
+- 本仓库自写代码是 MIT，但**与 PyMuPDF 组合后的整体**在分发时仍须遵守 AGPL-3.0：对外提供服务时按第 13 条提供完整对应源码，闭源分发需购买 Artifex 商业授权。
+- 如果所在组织禁止 AGPL，也可以替换 PDF 引擎后继续使用本仓库自写代码（MIT 部分不受影响）。
 
 ## 关于合成语料与模型产物
 
