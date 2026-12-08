@@ -27,7 +27,7 @@ from .config import ROOT, all_field_labels, doc_types, load_config, resolve_path
 from . import ocr, preprocess
 from .textutil import normalize_text
 
-PARSER_VERSION = "0.6.1"
+PARSER_VERSION = "0.6.2"
 
 # 行被丢弃的每一种理由（SCENARIO §5.2 V-BS-07）。前四种能证明「这不是一笔交易」，
 # 后三种不能：label_unknown 是非流水表的结构性过滤，unaccounted/narrow 是「说不出

@@ -7,7 +7,7 @@ if not errorlevel 1 set "PY=py -3.11"
 if exist "%LOCALAPPDATA%\Programs\Python\Python311\python.exe" set PY="%LOCALAPPDATA%\Programs\Python\Python311\python.exe"
 if exist ".venv\Scripts\python.exe" set PY="%~dp0.venv\Scripts\python.exe"
 
-%PY% -c "import pymupdf,cv2,yaml,numpy,pdfplumber,rapidocr_onnxruntime,sklearn,PIL" >nul 2>&1
+%PY% -c "import pymupdf,cv2,yaml,numpy,pdfplumber,rapidocr,sklearn,PIL" >nul 2>&1
 if errorlevel 1 (
   echo Python or dependencies are missing. Run these commands in this folder:
   echo   py -3.11 -m venv .venv

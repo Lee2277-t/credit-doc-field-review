@@ -17,9 +17,10 @@ Copyright (C) 2026 提取文字工具 contributors
 |---|---|---|---|
 | PyMuPDF | 2.0 | AGPL-3.0 或 Artifex 商业授权（双许可） | PDF 渲染、文本/坐标提取。决定了打包分发时整体的许可证。不适用 AGPL 的场景需向 Artifex 购买商业授权后替换。 |
 | pdfplumber | 0.11.10 | MIT | 表格线框与单元格结构（第二条表格通路）。 |
-| rapidocr-onnxruntime | 1.4.4 | Apache-2.0 | 扫描件 OCR。包内自带 PP-OCR 系列 ONNX 模型，随包以 Apache-2.0 分发。 |
+| rapidocr | 3.10.0 | Apache-2.0 | 扫描件 OCR（默认 ONNX Runtime + PP-OCRv6 small）。包内自带 PP-OCRv6 ONNX 模型，代码与模型均以 Apache-2.0 分发，模型权重的上游版权归 Baidu / PaddleOCR，见包内 `MODEL_LICENSES.md`。 |
 | onnxruntime | 1.31.0 | MIT | OCR 推理运行时。 |
 | opencv-python | 5.0.0.93 | Apache-2.0 | 图像预处理（去倾斜、透视矫正、去反光、CLAHE）。 |
+| opencv-python-headless | 5.0.0.93 | Apache-2.0 | rapidocr 3.x 声明的 OpenCV 依赖；与上一行同版本，避免 cv2 被解析器换成别的版本。 |
 | numpy | 2.4.6 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | 数值计算。 |
 | PyYAML | 6.0.3 | MIT | 读取 `config/scenario.yaml`。 |
 | scikit-learn | 1.9.1 | BSD-3-Clause | 置信度校准（logistic + isotonic）。 |

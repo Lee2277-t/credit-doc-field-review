@@ -3,9 +3,15 @@
 # 为何钉死：解析坐标、OCR 结果与校准产物都随依赖版本变化，升级后请重跑 acceptance
 pymupdf==2.0
 pdfplumber==0.11.10
-rapidocr-onnxruntime==1.4.4
+# OCR：RapidOCR 3.x 新 API，默认 ONNX Runtime + PP-OCRv6 small。1.x 的 rapidocr-onnxruntime
+# 包已从这里移除（新入口只有 `from rapidocr import RapidOCR`），不要再把两者同时装回来。
+rapidocr==3.10.0
 onnxruntime==1.31.0
 opencv-python==5.0.0.93
+# rapidocr 3.x 自己声明 opencv-python-headless>=4.5.1.48。不钉的话解析器会装最新 headless
+# （实测 5.1.0.95），它的 cv2 会覆盖同目录下 opencv-python 的文件，等于把上一行钉住的
+# OpenCV 悄悄升到 5.1。钉成同一版本，保证实际 import 的 cv2 仍是 5.0.0.93。
+opencv-python-headless==5.0.0.93
 numpy==2.4.6
 PyYAML==6.0.3
 scikit-learn==1.9.1
