@@ -2,6 +2,10 @@
 
 本文件是 [README](../README.md) 的附录：`config/scenario.yaml` 各小节的逐条说明。
 
+所有 schema、阈值和规则都在 `config/scenario.yaml`，代码里没有硬编码的业务阈值。
+
+`parsing` / `doc_types` / `fields` / `validation` / `thresholds` / `calibration` / `preprocess` / `acceptance` / `paths` / `ui` / `ingest` / `report` 各小节的逐条说明见下文。
+
 主要小节：
 
 - `parsing`：渲染 DPI、`ocr_engine`（OCR 后端名，取值必须是 `docpipe/ocr.py` 注册表里的键：出厂 `rapidocr`；`null` 是「这一页故意不跑 OCR」的**诊断基线**，用来看交付物里有多少取数来自 OCR，不许当出厂值；写一个没注册的名字会直接报错，不悄悄退回默认引擎——悄悄退回会让指标看着正常、实际读的是别的东西。加新引擎只需在 `docpipe/ocr.py` 注册一个类，`parse.py` 不用改，也不用升 `PARSER_VERSION`）、文本密度阈值，跨页表格续接的三个阈值（`continuation_min_bottom_ratio`、`continuation_row_tolerance` / `continuation_row_min_tolerance`、`continuation_column_slack`），`qr`（发票二维码：`enabled`、`dpi`、`delimiter`），`page_quality`（页级分辨率门：`enabled`、`min_coverage`、`min_effective_dpi`、折算用的 `a4_short_inches` / `a4_long_inches`，以及默认关闭的按字段风险分级档位 `risk_min_dpi`：`enabled` 关掉就是整页一刀切，打开后每个风险档读自己要求的最低有效 dpi；10×2 配对扫描（120 份退化件）显示门槛以下没有任何一档能零错值放行，所以出厂状态是关），以及 `layout`（版面块辅助表格定位：`enabled` 默认关闭、`block_overlap_ratio`、`block_merge_gap`）和 `table_anomaly`（跨行合并 / 列错位 / 横向并框检测：`enabled`、`min_height_ratio`、`vertical_slack`、`min_confidence`、`detect_column_merge`、`column_merge_slack`）。表格 schema 内的 `header_row_slack`、`column_patterns`、`stop_labels`、`row_required` 也在这里被消费；`line_fallback`（`enabled`、`engines`、`header_pattern`、`header_merge`、`header_merge_gap`、`columns`、`column_tolerance`、`label_prefixes`、`label_aliases`、`stop_labels`、`structural_score`）是无表头年报利润表的文本层行回落，只证明「行名 + 金额列对齐」，因此给较低结构分并由信任层强制复核。
