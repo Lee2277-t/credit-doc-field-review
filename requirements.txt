@@ -12,7 +12,7 @@ opencv-python==5.0.0.93
 # （实测 5.1.0.95），它的 cv2 会覆盖同目录下 opencv-python 的文件，等于把上一行钉住的
 # OpenCV 悄悄升到 5.1。钉成同一版本，保证实际 import 的 cv2 仍是 5.0.0.93。
 opencv-python-headless==5.0.0.93
-numpy==2.4.6
+numpy==2.5.5
 PyYAML==6.0.3
 scikit-learn==1.9.1
 Pillow==12.2.0
